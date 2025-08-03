@@ -1,0 +1,24 @@
+{
+  "name": "bookstore-management-system",
+  "version": "1.0.0",
+  "description": "Complete Bookstore Management System with Vue.js and Node.js",
+  "scripts": {
+    "setup": "cd backend && npm install && cd ../frontend && npm install",
+    "start": "concurrently \"npm run backend\" \"npm run frontend\"",
+    "backend": "cd backend && npm start",
+    "frontend": "cd frontend && npm run serve",
+    "dev": "concurrently \"npm run backend\" \"npm run frontend\""
+  },
+  "keywords": [
+    "bookstore",
+    "vue",
+    "nodejs",
+    "mongodb",
+    "demo"
+  ],
+  "author": "Student",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^7.6.0"
+  }
+}
