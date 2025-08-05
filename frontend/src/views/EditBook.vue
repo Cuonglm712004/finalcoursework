@@ -11,16 +11,11 @@
             </h1>
           </div>
           <div class="col-auto">
-            <router-link to="/admin/books" class="btn btn-outline-light">
-              <i class="fas fa-arrow-left me-2"></i>
-              Back to Books
-            </router-link>
+
           </div>
         </div>
       </div>
     </div>
-
-    <!-- Content -->
     <div class="container-fluid">
       <div class="row justify-content-center">
         <div class="col-xl-8 col-lg-10">
@@ -83,17 +78,17 @@
                 </div>
 
                 <div class="col-md-6">
-                  <label class="form-label">Genre *</label>
+                  <label class="form-label">Category *</label>
                   <select
-                    v-model="form.genre"
+                    v-model="form.category"
                     class="form-select"
-                    :class="{ 'is-invalid': errors.genre }"
+                    :class="{ 'is-invalid': errors.category }"
                     required
                   >
-                    <option value="">Select genre</option>
-                    <option v-for="genre in genres" :key="genre" :value="genre">{{ genre }}</option>
+                    <option value="">Select category</option>
+                    <option v-for="category in categories" :key="category" :value="category">{{ category }}</option>
                   </select>
-                  <div v-if="errors.genre" class="invalid-feedback">{{ errors.genre }}</div>
+                  <div v-if="errors.category" class="invalid-feedback">{{ errors.category }}</div>
                 </div>
               </div>
             </div>
@@ -124,14 +119,13 @@
                 </div>
 
                 <div class="col-md-6">
-                  <label class="form-label">Published Date *</label>
+                  <label class="form-label">Published Date</label>
                   <input
                     v-model="form.publishedDate"
                     type="date"
                     class="form-control"
                     :class="{ 'is-invalid': errors.publishedDate }"
                     :max="today"
-                    required
                   >
                   <div v-if="errors.publishedDate" class="invalid-feedback">{{ errors.publishedDate }}</div>
                 </div>
@@ -262,7 +256,7 @@ export default {
         title: '',
         author: '',
         isbn: '',
-        genre: '',
+        category: '',
         price: 0,
         publishedDate: '',
         description: '',
@@ -276,7 +270,7 @@ export default {
       selectedImage: null,
       imagePreview: null,
       currentImageUrl: null,
-      genres: ['Fiction', 'Non-Fiction', 'Mystery', 'Romance', 'Sci-Fi', 'Fantasy', 'Biography', 'History', 'Technology', 'Business', 'Self-Help', 'Other'],
+      categories: ['Fiction', 'Non-Fiction', 'Mystery', 'Romance', 'Sci-Fi', 'Fantasy', 'Biography', 'History', 'Technology', 'Business', 'Self-Help', 'Other'],
       loading: false,
       loadError: null,
       errors: {},
@@ -306,7 +300,7 @@ export default {
           title: book.title || '',
           author: book.author || '',
           isbn: book.isbn || '',
-          genre: book.genre || '',
+          category: book.category || '',
           price: book.price || 0,
           publishedDate: book.publishedDate ? book.publishedDate.split('T')[0] : '',
           description: book.description || '',
@@ -339,9 +333,9 @@ export default {
       if (!this.form.title.trim()) this.errors.title = 'Title is required'
       if (!this.form.author.trim()) this.errors.author = 'Author is required'
       if (!this.form.isbn.trim()) this.errors.isbn = 'ISBN is required'
-      if (!this.form.genre) this.errors.genre = 'Genre is required'
+      if (!this.form.category) this.errors.category = 'Category is required'
       if (!this.form.price || this.form.price <= 0) this.errors.price = 'Price must be greater than 0'
-      if (!this.form.publishedDate) this.errors.publishedDate = 'Published date is required'
+      // Không required publishedDate
       
       return Object.keys(this.errors).length === 0
     },
@@ -390,28 +384,29 @@ export default {
 
         // Prepare book data
         const bookData = { ...this.form }
-        
+        // Nếu publishedDate rỗng thì xóa khỏi bookData
+        if (!bookData.publishedDate) delete bookData.publishedDate
+
         // Add base64 image if selected
         if (this.selectedImage) {
           const base64 = await this.convertToBase64(this.selectedImage)
           bookData.image = base64
         }
-        
         const response = await bookService.updateBook(this.id, bookData)
-        
+
         // Update current image URL immediately
         if (bookData.image) {
           this.currentImageUrl = bookData.image
         }
-        
+
         // Show success message and redirect
         alert('Book updated successfully!')
         this.$router.push(`/books/${this.id}`)
-        
+
       } catch (error) {
         const errorMessage = error.response?.data?.message || 'Error updating book'
         alert(errorMessage)
-        
+
         if (error.response?.status === 401) {
           this.submitError = 'Authentication failed. Please login again.'
           // Redirect to login
@@ -428,23 +423,13 @@ export default {
       }
     },
 
-    // Convert file to base64
-    convertToBase64(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader()
-        reader.readAsDataURL(file)
-        reader.onload = () => resolve(reader.result)
-        reader.onerror = error => reject(error)
-      })
-    },
-
     resetForm() {
       if (this.originalBook) {
         this.form = {
           title: this.originalBook.title || '',
           author: this.originalBook.author || '',
           isbn: this.originalBook.isbn || '',
-          genre: this.originalBook.genre || '',
+          category: this.originalBook.category || '',
           price: this.originalBook.price || 0,
           publishedDate: this.originalBook.publishedDate ? this.originalBook.publishedDate.split('T')[0] : '',
           description: this.originalBook.description || '',

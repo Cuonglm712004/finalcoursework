@@ -38,10 +38,10 @@
             </div>
             
             <div class="filter-controls">
-              <select v-model="selectedGenre" @change="filterBooks" class="modern-input modern-select">
-                <option value="">All Genres</option>
-                <option v-for="genre in genres" :key="genre" :value="genre">
-                  {{ genre }}
+              <select v-model="selectedCategory" @change="filterBooks" class="modern-input modern-select">
+                <option value="">All Categories</option>
+                <option v-for="category in categories" :key="category" :value="category">
+                  {{ category }}
                 </option>
               </select>
               
@@ -76,9 +76,9 @@
           No books found
         </h3>
         <p class="modern-text-gray-600">
-          {{ searchQuery || selectedGenre ? 'Try adjusting your search filters' : 'No books available at the moment' }}
+          {{ searchQuery || selectedCategory ? 'Try adjusting your search filters' : 'No books available at the moment' }}
         </p>
-        <button v-if="searchQuery || selectedGenre" @click="clearFilters" class="modern-btn modern-btn-primary modern-mt-4">
+        <button v-if="searchQuery || selectedCategory" @click="clearFilters" class="modern-btn modern-btn-primary modern-mt-4">
           Clear Filters
         </button>
       </div>
@@ -121,12 +121,10 @@
             </div>
           </div>
           
-          <div class="book-info">
+            <div class="book-info">
             <div class="book-genre">
-              <span class="modern-badge modern-badge-primary">{{ book.genre }}</span>
-            </div>
-            
-            <h3 class="book-title">{{ book.title }}</h3>
+              <span class="modern-badge modern-badge-primary">{{ book.category }}</span>
+            </div>            <h3 class="book-title">{{ book.title }}</h3>
             <p class="book-author">by {{ book.author }}</p>
             
             <div class="book-footer">
@@ -158,9 +156,9 @@ export default {
     return {
       books: [],
       displayedBooks: [],
-      genres: [],
+      categories: [],
       searchQuery: '',
-      selectedGenre: '',
+      selectedCategory: '',
       sortBy: '',
       loading: true,
       addingToCart: {},
@@ -195,7 +193,7 @@ export default {
         const response = await bookService.getAllBooks()
         this.books = response.data?.data || response.data || []
         this.displayedBooks = [...this.books]
-        this.extractGenres()
+        this.extractCategories()
       } catch (error) {
         alert('Error loading books')
         this.books = []
@@ -205,9 +203,9 @@ export default {
       }
     },
 
-    extractGenres() {
-      const genreSet = new Set(this.books.map(book => book.genre))
-      this.genres = Array.from(genreSet).sort()
+    extractCategories() {
+      const categorySet = new Set(this.books.map(book => book.category))
+      this.categories = Array.from(categorySet).sort()
     },
 
     searchBooks() {
@@ -234,9 +232,9 @@ export default {
         )
       }
 
-      // Genre filter
-      if (this.selectedGenre) {
-        filtered = filtered.filter(book => book.genre === this.selectedGenre)
+      // Category filter
+      if (this.selectedCategory) {
+        filtered = filtered.filter(book => book.category === this.selectedCategory)
       }
 
       // Sort
@@ -262,7 +260,7 @@ export default {
 
     clearFilters() {
       this.searchQuery = ''
-      this.selectedGenre = ''
+      this.selectedCategory = ''
       this.sortBy = ''
       this.displayedBooks = [...this.books]
     },
@@ -296,14 +294,14 @@ export default {
       }
 
       try {
-        this.$set(this.addingToCart, book._id, true)
+        this.addingToCart[book._id] = true
         await cartService.addToCart(book._id, 1)
         this.showAlertMessage('Book added to cart successfully!')
       } catch (error) {
         alert('Error adding book to cart')
         this.showAlertMessage('Failed to add book to cart', 'error')
       } finally {
-        this.$set(this.addingToCart, book._id, false)
+        this.addingToCart[book._id] = false
       }
     },
 

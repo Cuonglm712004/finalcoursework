@@ -105,7 +105,7 @@
                       <div class="book-meta">
                         <div class="book-genre">
                           <i class="fas fa-tag"></i>
-                          {{ book.genre }}
+                          {{ book.category }}
                         </div>
                         <div class="book-isbn">
                           <i class="fas fa-barcode"></i>
@@ -191,7 +191,7 @@ export default {
       return this.books.filter(book => 
         book.title.toLowerCase().includes(term) ||
         book.author.toLowerCase().includes(term) ||
-        book.genre.toLowerCase().includes(term)
+        book.category.toLowerCase().includes(term)
       )
     }
   },

@@ -106,15 +106,12 @@ router.get('/:id', async (req, res) => {
 router.post('/', auth, adminAuth, upload.single('image'), async (req, res) => {
   try {
     const bookData = { ...req.body };
-    
     // If image was uploaded, add the image path
     if (req.file) {
       bookData.image = `books/${req.file.filename}`;
     }
-    
     const book = new Book(bookData);
     const savedBook = await book.save();
-    
     res.status(201).json({
       success: true,
       message: 'Book created successfully',
@@ -129,14 +126,12 @@ router.post('/', auth, adminAuth, upload.single('image'), async (req, res) => {
         errors: errors
       });
     }
-    
     if (error.code === 11000) {
       return res.status(400).json({
         success: false,
         message: 'ISBN already exists'
       });
     }
-    
     res.status(500).json({
       success: false,
       message: 'Error creating book',

@@ -71,19 +71,19 @@
                 </div>
 
                 <div class="col-md-6">
-                  <label class="form-label">Genre *</label>
+                  <label class="form-label">Category *</label>
                   <select 
-                    v-model="form.genre" 
+                    v-model="form.category" 
                     class="form-select"
-                    :class="{ 'is-invalid': errors.genre }"
+                    :class="{ 'is-invalid': errors.category }"
                     required
                   >
-                    <option value="">Select Genre</option>
-                    <option v-for="genre in genres" :key="genre" :value="genre">
-                      {{ genre }}
+                    <option value="">Select Category</option>
+                    <option v-for="category in categories" :key="category" :value="category">
+                      {{ category }}
                     </option>
                   </select>
-                  <div v-if="errors.genre" class="invalid-feedback">{{ errors.genre }}</div>
+                  <div v-if="errors.category" class="invalid-feedback">{{ errors.category }}</div>
                 </div>
               </div>
             </div>
@@ -278,7 +278,7 @@ export default {
         title: '',
         author: '',
         isbn: '',
-        genre: '',
+        category: '',
         price: '',
         publishedDate: '',
         description: '',
@@ -292,7 +292,7 @@ export default {
       isSubmitting: false,
       imageFile: null,
       imagePreview: null,
-      genres: [
+      categories: [
         'Fiction', 'Non-Fiction', 'Mystery', 'Romance', 'Sci-Fi', 
         'Fantasy', 'Biography', 'History', 'Science', 'Technology',
         'Business', 'Self-Help', 'Children', 'Young Adult', 'Other'
@@ -336,7 +336,7 @@ export default {
       if (!this.form.title.trim()) this.errors.title = 'Title is required'
       if (!this.form.author.trim()) this.errors.author = 'Author is required'
       if (!this.form.isbn.trim()) this.errors.isbn = 'ISBN is required'
-      if (!this.form.genre) this.errors.genre = 'Genre is required'
+      if (!this.form.category) this.errors.category = 'Category is required'
       if (!this.form.price || this.form.price <= 0) this.errors.price = 'Valid price is required'
       
       return Object.keys(this.errors).length === 0

@@ -55,9 +55,9 @@
               <div class="col-sm-9">{{ book.isbn }}</div>
             </div>
             <div class="row mb-3">
-              <div class="col-sm-3"><strong>Genre:</strong></div>
+              <div class="col-sm-3"><strong>Category:</strong></div>
               <div class="col-sm-9">
-                <span class="badge bg-secondary">{{ book.genre }}</span>
+                <span class="badge bg-secondary">{{ book.category }}</span>
               </div>
             </div>
             <div class="row mb-3">
@@ -230,8 +230,17 @@ export default {
       try {
         this.deleting = true
         await bookService.deleteBook(this.book._id)
+        // Đóng modal thủ công trước khi chuyển route
+        const modalEl = document.getElementById('deleteModal')
+        if (modalEl) {
+          const modalInstance = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl)
+          modalInstance.hide()
+        }
         this.$toast?.success?.('Book deleted successfully!')
-        this.$router.push('/books')
+        // Đợi modal đóng xong mới chuyển route
+        setTimeout(() => {
+          this.$router.push('/books')
+        }, 300)
       } catch (error) {
         this.$toast?.error?.(error.response?.data?.message || 'Failed to delete book')
       } finally {

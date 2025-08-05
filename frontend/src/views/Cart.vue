@@ -58,7 +58,7 @@
                       <div class="flex-grow-1">
                         <h6 class="mb-1 text-dark">{{ item.book.title }}</h6>
                         <p class="text-muted small mb-1">{{ item.book.author }}</p>
-                        <span class="badge badge-genre">{{ item.book.genre }}</span>
+                        <span class="badge badge-genre">{{ item.book.category }}</span>
                       </div>
                     </div>
                   </div>
